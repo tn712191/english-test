@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 Comprehensive Reading & Language Diagnostics</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .test-wrapper {
+            max-width: 1050px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .test-header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .timer-badge {
+            background: #e74c3c;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .split-layout {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+        }
+        .passage-pane {
+            width: 50%;
+            padding: 30px;
+            background: #fafafa;
+            border-right: 2px solid #ddd;
+            height: 550px;
+            overflow-y: scroll;
+            line-height: 1.7;
+        }
+        .questions-pane {
+            width: 50%;
+            padding: 30px;
+            height: 550px;
+            overflow-y: scroll;
+        }
+        .passage-section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .passage-title {
+            color: #2c3e50;
+            margin-top: 0;
+            border-left: 5px solid #3498db;
+            padding-left: 10px;
+        }
+        .q-block {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+        .q-title { font-weight: bold; margin-bottom: 12px; color: #1e293b;}
+        .radio-label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .radio-label:hover { background: #f1f5f9; }
+        .text-input {
+            width: 95%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .footer-action {
+            padding: 20px;
+            text-align: right;
+            background: #f8fafc;
+        }
+        .submit-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .submit-btn:hover { background: #219653; }
+        .results-box {
+            padding: 40px;
+            text-align: center;
+        }
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: #3498db;
+            color: #fff;
+            font-size: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+        }
+        .hidden { display: none !important; }
+        .diagnostic-list {
+            max-width: 650px;
+            margin: 30px auto;
+            text-align: left;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+        .diag-item {
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #edf2f7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="test-wrapper">
+    <div id="assessment-interface">
+        <div class="test-header">
+            <div>
+                <h1 style="margin:0; font-size:22px;">B2 Upper-Intermediate Diagnostic Exam</h1>
+                <span style="font-size:13px; opacity:0.85;">Sections: Reading Comprehension & Use of English</span>
+            </div>
+            <div class="timer-badge">⏳ Timer: <span id="clock">10:00</span></div>
+        </div>
+
+        <div class="split-layout">
+            <div class="passage-pane">
+                <div class="passage-section">
+                    <h3 class="passage-title">Passage 1: The Rise of Smart Cities</h3>
+                    <p>
+                        Modern urbanization has compelled municipal authorities to seek technological infrastructure solutions. A 'Smart City' relies intensely <b>(Blank 1) ______</b> integrated Internet-of-Things (IoT) ecosystems to optimize traffic flows, manage local power grids, and automate waste management systems.
+                    </p>
+                    <p>
+                        Recent implementations in metropolitan areas demonstrate that sensor-based management networks can decrease overall municipal expenditures significantly. However, civic rights organizations express deep skepticism. Their primary concern revolves around unmitigated mass data surveillance and potential data breaches exposing private localized metadata.
+                    </p>
+                </div>
+
+                <div class="passage-section">
+                    <h3 class="passage-title">Passage 2: The Psychology of Remote Work</h3>
+                    <p>
+                        The sudden paradigm shift toward remote work environments has completely restructured corporate organizational behavior. Initial corporate surveys indicated an unprecedented surge in employee productivity. Many individuals appreciated the liberation from arduous daily commutes and the newfound autonomy over their working schedules.
+                    </p>
+                    <p>
+                        Psychologists, however, warn that prolonged isolation can easily erode professional cohesion. Without the spontaneous face-to-face interactions typical of physical office environments, employees often report feeling disconnected from corporate culture. Rarely <b>(Blank 2) ______</b> virtual team-building exercises fully compensate for this psychological deficit.
+                    </p>
+                </div>
+            </div>
+
+            <div class="questions-pane">
+                <h3 style="margin-top:0; color:#2c3e50;">Examination Items</h3>
+                
+                <h4 style="color:#3498db; border-bottom:1px solid #3498db; padding-bottom:5px;">Questions for Passage 1</h4>
+                
+                <div class="q-block">
+                    <div class="q-title">Q1: According to Passage 1, what is the main objection raised by civic rights groups?</div>
+                    <label class="radio-label"><input type="radio" name="q1" value="A"> A) The initial setup costs of infrastructure are too high.</label>
+                    <label class="radio-label"><input type="radio" name="q1" value="B"> B) Automated waste systems are prone to mechanical failure.</label>
+                    <label class="radio-label"><input type="radio" name="q2" value="C"> C) Mass data surveillance and private metadata leaks.</label>
+                    <label class="radio-label"><input type="radio" name="q1" value="D"> D) Smart cities do not reduce expenditures as promised.</label>
+                </div>
+
+                <div class="q-block">
+                    <div class="q-title">Q2: What phrase in Passage 1 has a meaning closest to "city authorities"?</div>
+                    <label class="radio-label"><input type="radio" name="q2" value="A"> A) Technological infrastructure</label>
+                    <label class="radio-label"><input type="radio" name="q2" value="B"> B) Municipal authorities</label>
+                    <label class="radio-label"><input type="radio" name="q2" value="C"> C) Civic rights organizations</label>
+                </div>
+
+                <div class="q-block">
+                    <div class="q-title">Q3: Fill in (Blank 1) with the correct preposition that collocates with the verb "relies".</div>
+                    <input type="text" id="q3" class="text-input" placeholder="Type one preposition...">
+                </div>
+
+                <h4 style="color:#3498db; border-bottom:1px solid #3498db; padding-bottom:5px; margin-top:40px;">Questions for Passage 2</h4>
+
+                <div class="q-block">
+                    <div class="q-title">Q4: Why did many employees initially favor remote working setups?</div>
+                    <label class="radio-label"><input type="radio" name="q4" value="A"> A) They received financial bonuses from employers.</label>
+                    <label class="radio-label"><input type="radio" name="q4" value="B"> B) They completely avoided long daily commutes and gained autonomy.</label>
+                    <label class="radio-label"><input type="radio" name="q4" value="C"> C) They experienced fewer corporate training requirements.</label>
+                </div>
+
+                <div class="q-block">
+                    <div class="q-title">Q5: According to psychologists, what is a primary danger of long-term remote work?</div>
+                    <label class="radio-label"><input type="radio" name="q5" value="A"> A) Severe reduction in technology speeds.</label>
+                    <label class="radio-label"><input type="radio" name="q5" value="B"> B) Increased spending on home offices.</label>
+                    <label class="radio-label"><input type="radio" name="q5" value="C"> C) Erosion of professional cohesion caused by isolation.</label>
+                </div>
+
+                <div class="q-block">
+                    <div class="q-title">Q6: What is the meaning of the word "arduous" as used in Passage 2?</div>
+                    <label class="radio-label"><input type="radio" name="q6" value="A"> A) Extremely difficult and tiring</label>
+                    <label class="radio-label"><input type="radio" name="q6" value="B"> B) Short and enjoyable</label>
+                    <label class="radio-label"><input type="radio" name="q6" value="C"> C) Cheap and affordable</label>
+                </div>
+
+                <div class="q-block">
+                    <div class="q-title">Q7: Fill in (Blank 2) with the correct auxiliary verb to complete the inversion structure after "Rarely".</div>
+                    <input type="text" id="q7" class="text-input" placeholder="Type the auxiliary verb...">
+                </div>
+
+                <div class="q-block">
+                    <div class="q-title">Q8: Which word in Passage 2 acts as a synonym for "huge change/model shift"?</div>
+                    <label class="radio-label"><input type="radio" name="q8" value="A"> A) Autonomy</label>
+                    <label class="radio-label"><input type="radio" name="q8" value="B"> B) Deficit</label>
+                    <label class="radio-label"><input type="radio" name="q8" value="C"> C) Paradigm shift</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-action">
+            <button class="submit-btn" onclick="terminateTest()">Submit Examination Paper</button>
+        </div>
+    </div>
+
+    <div id="report-pane" class="results-box hidden">
+        <h2 style="color:#2c3e50; margin:0;">Official Examination Performance Report</h2>
+        <p style="color:#666;">Diagnostic breakdown generated upon submission analytics.</p>
+        
+        <div id="final-score-circle" class="score-circle">0%</div>
+        
+        <div class="diagnostic-list">
+            <h3 style="margin-top:0; color:#2c3e50;">Item-by-Item Breakdown:</h3>
+            <div id="diag-q1" class="diag-item"><b>Q1 (Smart City Main Idea):</b> </div>
+            <div id="diag-q2" class="diag-item"><b>Q2 (Context Vocabulary):</b> </div>
+            <div id="diag-q3" class="diag-item"><b>Q3 (Grammar Preposition):</b> </div>
+            <div id="diag-q4" class="diag-item"><b>Q4 (Remote Work Advantage):</b> </div>
+            <div id="diag-q5" class="diag-item"><b>Q5 (Psychological Effect):</b> </div>
+            <div id="diag-q6" class="diag-item"><b>Q6 (Vocabulary Meaning):</b> </div>
+            <div id="diag-q7" class="diag-item"><b>Q7 (Advanced Inversion Grammar):</b> </div>
+            <div id="diag-q8" class="diag-item"><b>Q8 (Synonym Recognition):</b> </div>
+        </div>
+        <button class="submit-btn" style="background:#34495e;" onclick="location.reload()">Restart Diagnostic Test</button>
+    </div>
+</div>
+
+<script>
+    let rawSeconds = 600; // 10 phút đếm ngược
+    const timerElement = document.getElementById('clock');
+    
+    const operationalTimer = setInterval(() => {
+        let currentMins = Math.floor(rawSeconds / 60);
+        let currentSecs = rawSeconds % 60;
+        
+        if (currentSecs < 10) currentSecs = '0' + currentSecs;
+        if (currentMins < 10) currentMins = '0' + currentMins;
+        
+        timerElement.innerText = `${currentMins}:${currentSecs}`;
+        
+        if (rawSeconds <= 0) {
+            clearInterval(operationalTimer);
+            terminateTest();
+        }
+        rawSeconds--;
+    }, 1000);
+
+    function terminateTest() {
+        clearInterval(operationalTimer);
+        
+        // Thu thập đáp án của học sinh
+        const answers = {
+            q1: document.querySelector('input[name="q1"]:checked')?.value || "None",
+            q2: document.querySelector('input[name="q2"]:checked')?.value || "None",
+            q3: document.getElementById('q3').value.trim().toLowerCase(),
+            q4: document.querySelector('input[name="q4"]:checked')?.value || "None",
+            q5: document.querySelector('input[name="q5"]:checked')?.value || "None",
+            q6: document.querySelector('input[name="q6"]:checked')?.value || "None",
+            q7: document.getElementById('q7').value.trim().toLowerCase(),
+            q8: document.querySelector('input[name="q8"]:checked')?.value || "None"
+        };
+
+        let score = 0;
+        
+        // Kiểm tra từng đáp án
+        const checkMCQ = (id, choice, correct) => {
+            const status = (choice === correct);
+            if (status) score++;
+            document.getElementById('diag-' + id).innerHTML += status ? 
+                `<span style="color:#27ae60; font-weight:bold;">Correct (${correct})</span>` : 
+                `<span style="color:#e74c3c;">Incorrect (Selected: ${choice} | Key: ${correct})</span>`;
+        };
+
+        const checkText = (id, text, matches, keyTxt) => {
+            const status = matches.includes(text);
+            if (status) score++;
+            document.getElementById('diag-' + id).innerHTML += status ? 
+                `<span style="color:#27ae60; font-weight:bold;">Correct ("${text}")</span>` : 
+                `<span style="color:#e74c3c;">Incorrect ("${text || 'Empty'}" | Key: "${keyTxt}")</span>`;
+        };
+
+        checkMCQ('q1', answers.q1, 'C');
+        checkMCQ('q2', answers.q2, 'B');
+        checkText('q3', answers.q3, ['on', 'upon'], 'on / upon');
+        checkMCQ('q4', answers.q4, 'B');
+        checkMCQ('q5', answers.q5, 'C');
+        checkMCQ('q6', answers.q6, 'A');
+        checkText('q7', answers.q7, ['do', 'can', 'will'], 'do / can');
+        checkMCQ('q8', answers.q8, 'C');
+
+        const finalPct = Math.round((score / 8) * 100);
+        document.getElementById('final-score-circle').innerText = finalPct + "%";
+        
+        document.getElementById('assessment-interface').classList.add('hidden');
+        document.getElementById('report-pane').classList.remove('hidden');
+    }
+</script>
+</body>
+</html>
